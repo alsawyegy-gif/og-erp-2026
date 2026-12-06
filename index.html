@@ -868,4 +868,221 @@
         setTimeout(fetchDataFromServer, 1200);
       } catch (e) {
         saveToOfflineQueue(payload);
-        showToast("تم الحفظ محلياً لح
+        showToast("تم الحفظ محلياً لحين استقرار الشبكة");
+      }
+    }
+
+    function saveToOfflineQueue(payload) {
+      const q = JSON.parse(localStorage.getItem("og_offline_queue") || "[]");
+      q.push(payload);
+      localStorage.setItem("og_offline_queue", JSON.stringify(q));
+      renderOfflineCount();
+    }
+
+    function renderOfflineCount() {
+      const q = JSON.parse(localStorage.getItem("og_offline_queue") || "[]");
+      const box = document.getElementById("pending-sync-box");
+      box.innerText = q.length > 0 ? `⏳ (${q.length}) بانتظار المزامنة` : "";
+    }
+
+    async function syncOfflineQueue() {
+      const q = JSON.parse(localStorage.getItem("og_offline_queue") || "[]");
+      if (q.length === 0 || !navigator.onLine) return;
+
+      showToast("جاري مزامنة البيانات المحفوظة...");
+      for (const item of q) {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: JSON.stringify(item)
+        });
+      }
+      localStorage.removeItem("og_offline_queue");
+      renderOfflineCount();
+      showToast("✔ تمت مزامنة كل البيانات بنجاح");
+      fetchDataFromServer();
+    }
+
+    // ================= FORM HANDLERS =================
+    function submitRawIn() {
+      const supplier = document.getElementById("in-supplier").value;
+      const weight = parseFloat(document.getElementById("in-weight").value);
+      const jumbos = parseFloat(document.getElementById("in-jumbos").value);
+      const notes = document.getElementById("in-notes").value;
+
+      if (!weight || !jumbos) return showToast("برجاء إدخال الوزن وعدد الجامبوهات");
+
+      const avg = (weight / jumbos).toFixed(2);
+      appData.rawIn.push(["LOCAL", "", supplier, weight, jumbos, avg]);
+
+      sendPayload({ action: "ADD_RAW_IN", supplier, weight, jumbos, notes });
+      document.getElementById("in-weight").value = "";
+      document.getElementById("in-jumbos").value = "";
+      document.getElementById("in-notes").value = "";
+      calcRawInAvg();
+    }
+
+    function submitRawPull() {
+      const supplier = document.getElementById("pull-supplier").value;
+      const jumbos = parseFloat(document.getElementById("pull-jumbos").value);
+      if (!jumbos) return showToast("برجاء إدخال عدد الجامبوهات المسحوبة");
+
+      const estWeight = Math.round(jumbos * getSupplierAvgJumboWeight(supplier));
+      appData.rawPull.push(["LOCAL", "", supplier, jumbos, estWeight]);
+
+      sendPayload({ action: "ADD_RAW_PULL", supplier, jumbos, estWeight });
+      document.getElementById("pull-jumbos").value = "";
+      calcPullEst();
+    }
+
+    function submitFinished() {
+      const supplier = document.getElementById("fin-supplier").value;
+      const client = document.getElementById("fin-client").value;
+      const weight = parseFloat(document.getElementById("fin-weight").value);
+      const orderNo = document.getElementById("fin-order").value;
+      const notes = document.getElementById("fin-notes").value;
+
+      if (!weight) return showToast("برجاء إدخال وزن الجامبو التام");
+
+      appData.finished.push(["LOCAL", "", supplier, client, orderNo, weight, 1]);
+
+      sendPayload({ action: "ADD_FINISHED", supplier, client, weight, orderNo, notes });
+      document.getElementById("fin-weight").value = "";
+      document.getElementById("fin-notes").value = "";
+    }
+
+    function addNewParty() {
+      const name = prompt("أدخل اسم المورد أو العميل الجديد:");
+      if (name && name.trim()) {
+        const clean = name.trim();
+        if (!appData.parties.includes(clean)) {
+          appData.parties.push(clean);
+          populateDropdowns();
+          sendPayload({ action: "ADD_PARTY", partyName: clean });
+        }
+      }
+    }
+
+    // ================= FETCH & REPORTS =================
+    async function fetchDataFromServer() {
+      if (!navigator.onLine) {
+        renderReports();
+        return;
+      }
+      try {
+        const res = await fetch(API_URL);
+        const json = await res.json();
+        if (json.status === "success") {
+          if (json.parties && json.parties.length) appData.parties = json.parties;
+          appData.rawIn = json.rawIn || [];
+          appData.rawPull = json.rawPull || [];
+          appData.finished = json.finished || [];
+          populateDropdowns();
+          renderReports();
+        }
+      } catch (e) {
+        console.log("Fetch error:", e);
+      }
+    }
+
+    function renderReports() {
+      if (currentUser && currentUser.role === "operator") return;
+
+      let totRawIn = 0, totPull = 0, totFin = 0;
+      const stats = {};
+
+      appData.parties.forEach(p => {
+        stats[p] = { rawIn: 0, jumbosIn: 0, pull: 0, jumbosPull: 0, finished: 0 };
+      });
+
+      appData.rawIn.forEach(r => {
+        const sup = r[2], w = Number(r[3]) || 0, j = Number(r[4]) || 0;
+        if (!stats[sup]) stats[sup] = { rawIn: 0, jumbosIn: 0, pull: 0, jumbosPull: 0, finished: 0 };
+        stats[sup].rawIn += w;
+        stats[sup].jumbosIn += j;
+        totRawIn += w;
+      });
+
+      appData.rawPull.forEach(r => {
+        const sup = r[2], j = Number(r[3]) || 0, w = Number(r[4]) || 0;
+        if (!stats[sup]) stats[sup] = { rawIn: 0, jumbosIn: 0, pull: 0, jumbosPull: 0, finished: 0 };
+        stats[sup].pull += w;
+        stats[sup].jumbosPull += j;
+        totPull += w;
+      });
+
+      appData.finished.forEach(r => {
+        const sup = r[2], w = Number(r[5]) || 0;
+        if (!stats[sup]) stats[sup] = { rawIn: 0, jumbosIn: 0, pull: 0, jumbosPull: 0, finished: 0 };
+        stats[sup].finished += w;
+        totFin += w;
+      });
+
+      const totWaste = Math.max(0, totPull - totFin);
+      const wastePct = totPull > 0 ? ((totWaste / totPull) * 100).toFixed(1) : 0;
+
+      document.getElementById("kpi-raw-in").innerText = (totRawIn / 1000).toFixed(2);
+      document.getElementById("kpi-raw-pull").innerText = (totPull / 1000).toFixed(2);
+      document.getElementById("kpi-finished").innerText = (totFin / 1000).toFixed(2);
+      document.getElementById("kpi-waste").innerText = (totWaste / 1000).toFixed(2);
+      document.getElementById("kpi-waste-pct").innerText = `طن (${wastePct}%)`;
+
+      const listEl = document.getElementById("suppliers-report-list");
+      let html = "";
+
+      Object.keys(stats).forEach(sup => {
+        const s = stats[sup];
+        if (s.rawIn === 0 && s.pull === 0 && s.finished === 0) return;
+
+        const remRaw = Math.max(0, s.rawIn - s.pull);
+        const remJumbos = Math.max(0, s.jumbosIn - s.jumbosPull);
+        const supWaste = Math.max(0, s.pull - s.finished);
+        const supWastePct = s.pull > 0 ? ((supWaste / s.pull) * 100).toFixed(1) : 0;
+        const isHigh = parseFloat(supWastePct) > 5.0;
+        const yieldPct = s.pull > 0 ? Math.min(100, Math.round((s.finished / s.pull) * 100)) : 0;
+
+        html += `
+          <div class="supplier-report-card">
+            <div class="sr-header">
+              <div class="sr-name">${sup}</div>
+              <div class="waste-badge ${isHigh ? 'waste-high' : 'waste-ok'}">
+                نسبة الهالك: ${supWastePct}% (${(supWaste/1000).toFixed(2)} طن)
+              </div>
+            </div>
+            <div class="sr-stats">
+              <div class="sr-stat-box">
+                <span>رصيد الخام المتبقي بالمخزن</span>
+                <strong>${(remRaw/1000).toFixed(2)} طن (${remJumbos} جامبو)</strong>
+              </div>
+              <div class="sr-stat-box">
+                <span>إجمالي الخام الوارد</span>
+                <strong>${(s.rawIn/1000).toFixed(2)} طن</strong>
+              </div>
+              <div class="sr-stat-box">
+                <span>المسحوب للتشغيل (مكابس)</span>
+                <strong>${(s.pull/1000).toFixed(2)} طن</strong>
+              </div>
+              <div class="sr-stat-box">
+                <span>الإنتاج التام المعبأ</span>
+                <strong style="color:var(--og-blue)">${(s.finished/1000).toFixed(2)} طن</strong>
+              </div>
+            </div>
+            <div class="progress-bar-bg" title="نسبة استخلاص المنتج التام">
+              <div class="progress-bar-fill" style="width:${yieldPct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      listEl.innerHTML = html || `<p style="text-align:center; color:var(--text-muted); padding:20px;">لا توجد حركات مسجلة حتى الآن</p>`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.innerText = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+  </script>
+</body>
+</html>
