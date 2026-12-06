@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>OVERSEAS GLOBAL | نظام إدارة الإنتاج والمخازن</title>
+  <title>OVERSEAS GLOBAL | نظام إدارة الإنتاج والمخازن V2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
@@ -19,6 +19,7 @@
       --text-muted: #64748B;
       --border-color: #E2E8F0;
       --success: #10B981;
+      --success-light: #D1FAE5;
       --warning: #F59E0B;
       --shadow: 0 10px 25px -5px rgba(40, 75, 130, 0.08), 0 4px 10px -6px rgba(40, 75, 130, 0.04);
     }
@@ -35,7 +36,7 @@
       background-color: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 90px;
+      padding-bottom: 95px;
     }
 
     /* ================= LOGIN SCREEN ================= */
@@ -55,34 +56,14 @@
       width: 100%;
       max-width: 400px;
       border-radius: 24px;
-      padding: 36px 28px;
+      padding: 34px 26px;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
       text-align: center;
-      animation: slideUp 0.4s ease;
     }
 
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .login-logo {
-      width: 150px;
-      margin: 0 auto 16px;
-    }
-
-    .login-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--og-blue);
-      margin-bottom: 4px;
-    }
-
-    .login-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
+    .login-logo { width: 145px; margin: 0 auto 14px; }
+    .login-title { font-size: 20px; font-weight: 800; color: var(--og-blue); margin-bottom: 4px; }
+    .login-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
 
     /* ================= HEADER ================= */
     header {
@@ -98,56 +79,14 @@
       box-shadow: 0 2px 10px rgba(0,0,0,0.04);
     }
 
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
+    .brand-box svg { height: 38px; width: auto; }
+    .brand-text h1 { font-size: 15px; font-weight: 900; color: var(--og-blue); line-height: 1.1; }
+    .brand-text span { font-size: 11px; font-weight: 700; color: var(--og-red); }
 
-    .brand-box svg {
-      height: 40px;
-      width: auto;
-    }
-
-    .brand-text h1 {
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--og-blue);
-      letter-spacing: 0.5px;
-      line-height: 1.1;
-    }
-
-    .brand-text span {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--og-red);
-    }
-
-    .user-badge {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .role-pill {
-      background: var(--og-blue-light);
-      color: var(--og-blue);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 20px;
-    }
-
-    .btn-logout {
-      background: var(--og-red-light);
-      color: var(--og-red);
-      border: none;
-      padding: 6px 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .user-badge { display: flex; align-items: center; gap: 8px; }
+    .role-pill { background: var(--og-blue-light); color: var(--og-blue); font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 20px; }
+    .btn-logout { background: var(--og-red-light); color: var(--og-red); border: none; padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
     /* ================= STATUS BAR ================= */
     .sync-bar {
@@ -160,36 +99,18 @@
       align-items: center;
     }
 
-    .sync-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      margin-left: 6px;
-    }
-
+    .sync-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--success); margin-left: 6px; }
     .sync-dot.offline { background: var(--warning); }
 
     /* ================= CONTAINER & CARDS ================= */
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 18px 16px;
-    }
-
-    .tab-section { display: none; animation: fadeIn 0.25s ease; }
+    .container { max-width: 760px; margin: 0 auto; padding: 16px 14px; }
+    .tab-section { display: none; }
     .tab-section.active { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
 
     .card {
       background: var(--card-bg);
       border-radius: 20px;
-      padding: 22px 20px;
+      padding: 20px 18px;
       box-shadow: var(--shadow);
       margin-bottom: 18px;
       border: 1px solid var(--border-color);
@@ -199,53 +120,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border-color);
     }
 
-    .card-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--og-blue);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card-title::before {
-      content: "";
-      display: inline-block;
-      width: 5px;
-      height: 20px;
-      background: var(--og-red);
-      border-radius: 4px;
-    }
+    .card-title { font-size: 16px; font-weight: 800; color: var(--og-blue); display: flex; align-items: center; gap: 8px; }
+    .card-title::before { content: ""; display: inline-block; width: 5px; height: 20px; background: var(--og-red); border-radius: 4px; }
 
     /* ================= FORMS ================= */
-    .form-group {
-      margin-bottom: 15px;
-      text-align: right;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
+    .form-group { margin-bottom: 14px; text-align: right; }
+    label { display: block; font-size: 13px; font-weight: 700; color: var(--text-main); margin-bottom: 5px; }
 
     input, select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border: 1.5px solid var(--border-color);
       border-radius: 12px;
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       color: var(--text-main);
       background: #F8FAFC;
-      transition: all 0.2s;
     }
 
     input:focus, select:focus {
@@ -255,52 +150,39 @@
       box-shadow: 0 0 0 4px rgba(40, 75, 130, 0.1);
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .live-calc-box {
       background: var(--og-blue-light);
       border: 1px dashed var(--og-blue);
       border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
+      padding: 11px 14px;
+      margin-bottom: 15px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--og-blue);
     }
 
-    .live-calc-box span.val {
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--og-red);
-    }
+    .live-calc-box span.val { font-size: 16px; font-weight: 900; color: var(--og-red); }
 
     .btn-primary {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       background: linear-gradient(135deg, var(--og-blue) 0%, var(--og-blue-dark) 100%);
       color: #FFFFFF;
       border: none;
       border-radius: 14px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 8px 18px -4px rgba(40, 75, 130, 0.35);
-      transition: transform 0.15s;
     }
 
-    .btn-primary:active { transform: scale(0.98); }
-
-    .btn-red {
-      background: linear-gradient(135deg, var(--og-red) 0%, #B52B27 100%);
-      box-shadow: 0 8px 18px -4px rgba(214, 60, 56, 0.35);
-    }
+    .btn-red { background: linear-gradient(135deg, var(--og-red) 0%, #B52B27 100%); box-shadow: 0 8px 18px -4px rgba(214, 60, 56, 0.35); }
+    .btn-green { background: linear-gradient(135deg, #10B981 0%, #059669 100%); box-shadow: 0 8px 18px -4px rgba(16, 185, 129, 0.35); }
 
     .btn-small-add {
       background: var(--og-blue-light);
@@ -314,114 +196,38 @@
     }
 
     /* ================= REPORTS & KPIs ================= */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .kpi-card {
-      background: #FFFFFF;
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      border-right: 5px solid var(--og-blue);
-    }
-
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .kpi-card { background: #FFFFFF; border-radius: 16px; padding: 14px; box-shadow: var(--shadow); border-right: 5px solid var(--og-blue); }
     .kpi-card.red { border-right-color: var(--og-red); }
     .kpi-card.green { border-right-color: var(--success); }
+    .kpi-label { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
+    .kpi-value { font-size: 21px; font-weight: 900; color: var(--text-main); }
+    .kpi-unit { font-size: 11px; font-weight: 700; color: var(--og-blue); }
 
-    .kpi-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
+    .comp-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+    .comp-table th { background: var(--og-blue-light); color: var(--og-blue); padding: 9px 6px; text-align: center; font-weight: 800; }
+    .comp-table td { padding: 10px 6px; text-align: center; border-bottom: 1px solid var(--border-color); font-weight: 700; }
+    .comp-table td:first-child, .comp-table th:first-child { text-align: right; padding-right: 10px; }
 
-    .kpi-value {
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--text-main);
-    }
-
-    .kpi-unit {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--og-blue);
-    }
+    .badge-pill { padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: 800; display: inline-block; }
+    .badge-ok { background: var(--success-light); color: #065F46; }
+    .badge-high { background: var(--og-red-light); color: var(--og-red); }
+    .badge-blue { background: var(--og-blue-light); color: var(--og-blue); }
 
     .supplier-report-card {
       background: #FFFFFF;
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
       border: 1px solid var(--border-color);
     }
 
-    .sr-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .sr-name {
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--og-blue);
-    }
-
-    .waste-badge {
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .waste-ok { background: #D1FAE5; color: #065F46; }
-    .waste-high { background: var(--og-red-light); color: var(--og-red); }
-
-    .sr-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      font-size: 13px;
-    }
-
-    .sr-stat-box {
-      background: #F8FAFC;
-      padding: 10px;
-      border-radius: 10px;
-    }
-
-    .sr-stat-box span {
-      display: block;
-      color: var(--text-muted);
-      font-size: 11px;
-    }
-
-    .sr-stat-box strong {
-      font-size: 15px;
-      color: var(--text-main);
-    }
-
-    .progress-bar-bg {
-      height: 8px;
-      background: #E2E8F0;
-      border-radius: 10px;
-      margin-top: 12px;
-      overflow: hidden;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: var(--og-blue);
-      border-radius: 10px;
-    }
+    .sr-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .sr-name { font-size: 16px; font-weight: 900; color: var(--og-blue); }
+    .sr-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 12px; }
+    .sr-stat-box { background: #F8FAFC; padding: 8px 10px; border-radius: 10px; }
+    .sr-stat-box span { display: block; color: var(--text-muted); font-size: 11px; }
+    .sr-stat-box strong { font-size: 14px; color: var(--text-main); }
 
     /* ================= BOTTOM NAV ================= */
     .bottom-nav {
@@ -446,23 +252,15 @@
       align-items: center;
       gap: 4px;
       color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
       cursor: pointer;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 14px;
-      transition: all 0.2s;
     }
 
-    .nav-btn.active {
-      background: var(--og-blue-light);
-      color: var(--og-blue);
-    }
-
-    .nav-btn svg {
-      width: 22px;
-      height: 22px;
-    }
+    .nav-btn.active { background: var(--og-blue-light); color: var(--og-blue); }
+    .nav-btn svg { width: 22px; height: 22px; }
 
     /* ================= TOAST ================= */
     #toast {
@@ -472,7 +270,7 @@
       transform: translateX(-50%) translateY(-20px);
       background: var(--og-blue-dark);
       color: #fff;
-      padding: 12px 22px;
+      padding: 11px 20px;
       border-radius: 30px;
       font-size: 13px;
       font-weight: 700;
@@ -481,12 +279,10 @@
       pointer-events: none;
       transition: all 0.3s;
       z-index: 5000;
+      text-align: center;
     }
 
-    #toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -494,18 +290,12 @@
   <!-- ================= LOGIN SCREEN ================= -->
   <div id="login-screen">
     <div class="login-card">
-      <!-- Official Vector SVG Logo -->
       <svg class="login-logo" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
-        <!-- O -->
         <circle cx="88" cy="75" r="54" fill="none" stroke="#284B82" stroke-width="22"/>
-        <!-- G Blue Part -->
-        <path d="M 248 45 A 54 54 0 1 0 215 129" fill="none" stroke="#284B82" stroke-width="22" stroke-linecap="butt"/>
-        <!-- G Red Accent -->
-        <path d="M 215 129 A 54 54 0 0 0 258 78 L 212 78" fill="none" stroke="#D63C38" stroke-width="22" stroke-linecap="butt"/>
-        <!-- Red Waves -->
+        <path d="M 248 45 A 54 54 0 1 0 215 129" fill="none" stroke="#284B82" stroke-width="22"/>
+        <path d="M 215 129 A 54 54 0 0 0 258 78 L 212 78" fill="none" stroke="#D63C38" stroke-width="22"/>
         <path d="M 40 152 Q 160 132 280 152 Q 160 148 40 152 Z" fill="#D63C38"/>
         <path d="M 75 170 Q 165 154 255 170 Q 165 166 75 170 Z" fill="#D63C38"/>
-        <!-- Text -->
         <text x="160" y="196" text-anchor="middle" fill="#284B82" font-family="Arial, sans-serif" font-weight="bold" font-size="25" letter-spacing="6">OVERSEAS</text>
         <text x="160" y="216" text-anchor="middle" fill="#284B82" font-family="Arial, sans-serif" font-weight="bold" font-size="16" letter-spacing="8">GLOBAL</text>
       </svg>
@@ -515,13 +305,13 @@
 
       <div class="form-group">
         <label>اسم المستخدم</label>
-        <input type="text" id="login-user" placeholder="أدخل اسم المستخدم" autocomplete="off">
+        <input type="text" id="login-user" placeholder="ahmed" autocapitalize="none" autocomplete="off">
       </div>
       <div class="form-group">
         <label>كلمة المرور</label>
         <input type="password" id="login-pass" placeholder="••••">
       </div>
-      <button class="btn-primary" onclick="handleLogin()">دخول للنظام</button>
+      <button type="button" class="btn-primary" id="btn-login-submit">دخول للنظام</button>
     </div>
   </div>
 
@@ -537,12 +327,12 @@
       </svg>
       <div class="brand-text">
         <h1>OVERSEAS GLOBAL</h1>
-        <span>FACTORY ERP SYSTEM</span>
+        <span>FACTORY ERP V2</span>
       </div>
     </div>
     <div class="user-badge">
       <span class="role-pill" id="display-user-name">-</span>
-      <button class="btn-logout" onclick="logout()">خروج</button>
+      <button type="button" class="btn-logout" onclick="logout()">خروج</button>
     </div>
   </header>
 
@@ -556,12 +346,12 @@
   <!-- ================= MAIN CONTENT ================= -->
   <div class="container">
 
-    <!-- TAB 1: RAW MATERIAL IN (WEIGHBRIDGE / البسكول) -->
+    <!-- TAB 1: RAW MATERIAL IN -->
     <section id="tab-raw-in" class="tab-section active">
       <div class="card">
         <div class="card-header">
           <div class="card-title">استلام خام جديد (ميزان البسكول)</div>
-          <button class="btn-small-add" id="btn-add-party-1" onclick="addNewParty()">+ مورد جديد</button>
+          <button type="button" class="btn-small-add" id="btn-add-party-1" onclick="addNewParty()">+ جهة جديدة</button>
         </div>
 
         <div class="form-group">
@@ -590,40 +380,76 @@
           <input type="text" id="in-notes" placeholder="اختياري">
         </div>
 
-        <button class="btn-primary" onclick="submitRawIn()">تسجيل دخول الخام للمخزن</button>
+        <button type="button" class="btn-primary" onclick="submitRawIn()">تسجيل دخول الخام للمخزن</button>
       </div>
     </section>
 
-    <!-- TAB 2: PRODUCTION PULL & FINISHED GOODS -->
+    <!-- TAB 2: FACTORY PRODUCTION & SHIPPING -->
     <section id="tab-factory" class="tab-section">
+      
       <!-- Card A: Pull Raw to Presses -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">1. سحب خام للتشغيل (المكابس)</div>
         </div>
 
-        <div class="form-group">
-          <label>السحب من رصيد المورد:</label>
-          <select id="pull-supplier" class="party-select" onchange="calcPullEst()"></select>
+        <div class="row-2">
+          <div class="form-group">
+            <label>نوع المكبس</label>
+            <select id="pull-press">
+              <option value="مكبس تركي">مكبس تركي (جودة عالية)</option>
+              <option value="مكبس هندي">مكبس هندي</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>الوردية</label>
+            <select id="pull-shift" class="shift-select">
+              <option value="الوردية الأولى (8 ص - 4 م)">الأولى (8 ص - 4 م)</option>
+              <option value="الوردية الثانية (4 م - 10 م)">الثانية (4 م - 10 م)</option>
+            </select>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label>عدد جامبوهات الخام المسحوبة للمكبس</label>
-          <input type="number" id="pull-jumbos" placeholder="أدخل العدد فقط (مثال: 10)" oninput="calcPullEst()">
+        <div class="row-2">
+          <div class="form-group">
+            <label>السحب من رصيد المورد:</label>
+            <select id="pull-supplier" class="party-select" onchange="calcPullEst()"></select>
+          </div>
+          <div class="form-group">
+            <label>عدد الجامبوهات المسحوبة</label>
+            <input type="number" id="pull-jumbos" placeholder="مثال: 10" oninput="calcPullEst()">
+          </div>
         </div>
 
         <div class="live-calc-box">
-          <span>الوزن التقديري المسحوب (بمتوسط البسكول):</span>
+          <span>الوزن التقديري المسحوب:</span>
           <span class="val" id="pull-est-display">0 كجم</span>
         </div>
 
-        <button class="btn-primary" onclick="submitRawPull()">تأكيد سحب الخام للمكابس</button>
+        <button type="button" class="btn-primary" onclick="submitRawPull()">تأكيد سحب الخام للمكابس</button>
       </div>
 
       <!-- Card B: Finished Packed Jumbo -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">2. ميزان المنتج التام المعبأ (جامبو شكاير)</div>
+          <div class="card-title">2. إنتاج تام معبأ (جاهز بالمخزن)</div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label>إنتاج مكبس</label>
+            <select id="fin-press">
+              <option value="مكبس تركي">مكبس تركي</option>
+              <option value="مكبس هندي">مكبس هندي</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>الوردية</label>
+            <select id="fin-shift" class="shift-select">
+              <option value="الوردية الأولى (8 ص - 4 م)">الأولى (8 ص - 4 م)</option>
+              <option value="الوردية الثانية (4 م - 10 م)">الثانية (4 م - 10 م)</option>
+            </select>
+          </div>
         </div>
 
         <div class="row-2">
@@ -632,7 +458,7 @@
             <select id="fin-supplier" class="party-select"></select>
           </div>
           <div class="form-group">
-            <label>العميل المستلم (الطلبية)</label>
+            <label>الجهة / شكاير OVERSEAS</label>
             <select id="fin-client" class="party-select"></select>
           </div>
         </div>
@@ -648,17 +474,54 @@
           </div>
         </div>
 
-        <div class="form-group">
-          <label>ملاحظات التعبئة</label>
-          <input type="text" id="fin-notes" placeholder="اختياري">
+        <button type="button" class="btn-primary btn-red" onclick="submitFinished()">إضافة لرصيد المنتج التام</button>
+      </div>
+
+      <!-- Card C: Shipped / Outbound Finished Goods -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">3. شحن / خروج بضاعة تامة للعميل</div>
         </div>
 
-        <button class="btn-primary btn-red" onclick="submitFinished()">حفظ وزن الجامبو التام</button>
+        <div class="row-2">
+          <div class="form-group">
+            <label>العميل / المخزن الخارج منه</label>
+            <select id="ship-client" class="party-select"></select>
+          </div>
+          <div class="form-group">
+            <label>نوع الأقراص المشحونة</label>
+            <select id="ship-press">
+              <option value="مكبس تركي">مكبس تركي</option>
+              <option value="مكبس هندي">مكبس هندي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label>إجمالي الوزن المشحون (كجم)</label>
+            <input type="number" id="ship-weight" placeholder="مثال: 25000">
+          </div>
+          <div class="form-group">
+            <label>عدد الجامبوهات</label>
+            <input type="number" id="ship-jumbos" placeholder="مثال: 20">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>رقم السيارة / بوليصة الشحن</label>
+          <input type="text" id="ship-notes" placeholder="اختياري">
+        </div>
+
+        <button type="button" class="btn-primary btn-green" onclick="submitShipped()">تأكيد خروج وشحن البضاعة</button>
       </div>
+
     </section>
 
-    <!-- TAB 3: REPORTS & WASTE (ADMIN & SUPERVISOR ONLY) -->
+    <!-- TAB 3: REPORTS & ANALYTICS (ADMIN & SUPERVISOR ONLY) -->
     <section id="tab-reports" class="tab-section">
+      
+      <!-- Top KPIs -->
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-label">إجمالي الخام الوارد</div>
@@ -666,12 +529,12 @@
           <div class="kpi-unit">طن</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">الخام المسحوب للتشغيل</div>
+          <div class="kpi-label">المسحوب للتشغيل</div>
           <div class="kpi-value" id="kpi-raw-pull">0</div>
           <div class="kpi-unit">طن</div>
         </div>
         <div class="kpi-card green">
-          <div class="kpi-label">صافي المنتج التام المعبأ</div>
+          <div class="kpi-label">إجمالي المنتج التام</div>
           <div class="kpi-value" id="kpi-finished">0</div>
           <div class="kpi-unit">طن</div>
         </div>
@@ -682,46 +545,96 @@
         </div>
       </div>
 
+      <!-- Report 1: Finished Goods Ready for Shipping (Clients + OVERSEAS Bags) -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">تقرير الأرصدة ونسب الهالك لكل مورد</div>
-          <button class="btn-small-add" onclick="fetchDataFromServer()">تحديث البيانات ↻</button>
+          <div class="card-title">مخزون المنتج التام الجاهز للشحن</div>
+          <button type="button" class="btn-small-add" onclick="fetchDataFromServer()">تحديث ↻</button>
         </div>
-        <div id="suppliers-report-list">
-          <p style="text-align:center; color:var(--text-muted); padding:20px;">جاري تحميل البيانات...</p>
-        </div>
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>العميل / المخزن</th>
+              <th>المصنّع</th>
+              <th>المشحون</th>
+              <th>الجاهز حالياً</th>
+              <th>التفاصيل</th>
+            </tr>
+          </thead>
+          <tbody id="finished-stock-tbody"></tbody>
+        </table>
       </div>
+
+      <!-- Report 2: Turkish vs Indian Presses -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">مقارنة الجودة: المكبس التركي vs الهندي</div>
+        </div>
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>نوع المكبس</th>
+              <th>مسحوب خام</th>
+              <th>إنتاج تام</th>
+              <th>الهالك</th>
+              <th>النسبة</th>
+            </tr>
+          </thead>
+          <tbody id="press-comp-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Report 3: Shifts Comparison -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">أداء الورديات (الأولى vs الثانية)</div>
+        </div>
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>الوردية</th>
+              <th>مسحوب خام</th>
+              <th>إنتاج تام</th>
+              <th>نسبة الهالك</th>
+            </tr>
+          </thead>
+          <tbody id="shift-comp-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Report 4: Suppliers Raw Balance & Waste -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">أرصدة الخام وهالك كل مورد</div>
+        </div>
+        <div id="suppliers-report-list"></div>
+      </div>
+
     </section>
 
   </div>
 
   <!-- ================= BOTTOM NAVIGATION ================= -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('tab-raw-in', this)">
+    <button type="button" class="nav-btn active" onclick="switchTab('tab-raw-in', this)">
       <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
       <span>1. استلام بسكول</span>
     </button>
 
-    <button class="nav-btn" onclick="switchTab('tab-factory', this)">
+    <button type="button" class="nav-btn" onclick="switchTab('tab-factory', this)">
       <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
       <span>2. التشغيل والتام</span>
     </button>
 
-    <button class="nav-btn" id="nav-reports-btn" onclick="switchTab('tab-reports', this)">
+    <button type="button" class="nav-btn" id="nav-reports-btn" onclick="switchTab('tab-reports', this)">
       <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-      <span>3. التقارير والهالك</span>
+      <span>3. التقارير</span>
     </button>
   </nav>
 
   <script>
-    // ========================================================
-    // 1. رابط Google Apps Script المدمج
-    // ========================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbw_gplN7GDVjc8aN5nHHhHfI5HYNLtqqyv4wj0rrp5iLD1_AnKlLfZr3Me_0IX3ZbhS/exec";
 
-    // ========================================================
-    // 2. المستخدمين والصلاحيات (3 مستخدمين)
-    // ========================================================
     const USERS = {
       "ahmed":    { pass: "1234", name: "أحمد الصاوي (المدير)", role: "admin" },
       "abdullah": { pass: "2222", name: "عبد الله (سوبر فايزر)", role: "supervisor" },
@@ -730,28 +643,39 @@
 
     let currentUser = null;
     let appData = {
-      parties: ["حجاج", "الصفي", "عيسى", "ستار جروب", "حسن ستار", "البدري", "أبناء خالد", "مخزون المصنع"],
+      parties: ["حجاج", "الصفي", "عيسى", "ستار جروب", "حسن ستار", "البدري", "أبناء خالد", "مخزون المصنع", "شكاير OVERSEAS (مخزون حر)"],
       rawIn: [],
       rawPull: [],
-      finished: []
+      finished: [],
+      shipped: []
     };
 
-    // ================= AUTHENTICATION =================
+    // Convert Arabic/Persian digits to English digits
+    function normalizeDigits(str) {
+      return String(str || "")
+        .replace(/[٠-٩]/g, d => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)])
+        .replace(/[۰-۹]/g, d => "0123456789"["۰۱۲۳۴۵۶۷۸۹".indexOf(d)])
+        .trim();
+    }
+
     function handleLogin() {
-      const u = document.getElementById("login-user").value.trim().toLowerCase();
-      const p = document.getElementById("login-pass").value.trim();
+      const u = normalizeDigits(document.getElementById("login-user").value).toLowerCase();
+      const p = normalizeDigits(document.getElementById("login-pass").value);
 
       if (USERS[u] && USERS[u].pass === p) {
         currentUser = { username: u, ...USERS[u] };
-        localStorage.setItem("og_session", JSON.stringify(currentUser));
+        localStorage.setItem("og_session_v2", JSON.stringify(currentUser));
         applyUserPermissions();
       } else {
         showToast("اسم المستخدم أو كلمة المرور غير صحيحة");
       }
     }
 
+    document.getElementById("btn-login-submit").addEventListener("click", handleLogin);
+    document.getElementById("login-pass").addEventListener("keypress", e => { if (e.key === "Enter") handleLogin(); });
+
     function logout() {
-      localStorage.removeItem("og_session");
+      localStorage.removeItem("og_session_v2");
       location.reload();
     }
 
@@ -759,7 +683,6 @@
       document.getElementById("login-screen").style.display = "none";
       document.getElementById("display-user-name").innerText = currentUser.name;
 
-      // إخفاء التقارير وإضافة الموردين عن مشرف المصنع العادي
       if (currentUser.role === "operator") {
         document.getElementById("nav-reports-btn").style.display = "none";
         document.getElementById("btn-add-party-1").style.display = "none";
@@ -768,13 +691,20 @@
         document.getElementById("btn-add-party-1").style.display = "inline-block";
       }
 
+      autoDetectShift();
       populateDropdowns();
       fetchDataFromServer();
     }
 
-    // Check existing session on load
+    // Auto-select Shift based on current hour (8-16 Shift 1, 16-22 Shift 2)
+    function autoDetectShift() {
+      const hr = new Date().getHours();
+      const shiftVal = (hr >= 8 && hr < 16) ? "الوردية الأولى (8 ص - 4 م)" : "الوردية الثانية (4 م - 10 م)";
+      document.querySelectorAll(".shift-select").forEach(sel => sel.value = shiftVal);
+    }
+
     window.addEventListener("load", () => {
-      const saved = localStorage.getItem("og_session");
+      const saved = localStorage.getItem("og_session_v2");
       if (saved) {
         currentUser = JSON.parse(saved);
         applyUserPermissions();
@@ -798,7 +728,6 @@
       }
     }
 
-    // ================= NAVIGATION =================
     function switchTab(tabId, btn) {
       document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -808,7 +737,6 @@
       if (tabId === "tab-reports") renderReports();
     }
 
-    // ================= DROPDOWNS & CALCULATIONS =================
     function populateDropdowns() {
       const selects = document.querySelectorAll(".party-select");
       selects.forEach(sel => {
@@ -816,6 +744,11 @@
         sel.innerHTML = appData.parties.map(p => `<option value="${p}">${p}</option>`).join("");
         if (currentVal && appData.parties.includes(currentVal)) sel.value = currentVal;
       });
+      // Default finished client to OVERSEAS bags if empty
+      const finClient = document.getElementById("fin-client");
+      if (finClient && appData.parties.includes("شكاير OVERSEAS (مخزون حر)") && !finClient.dataset.touched) {
+        finClient.value = "شكاير OVERSEAS (مخزون حر)";
+      }
       calcPullEst();
     }
 
@@ -845,7 +778,6 @@
       document.getElementById("pull-est-display").innerText = `${est.toLocaleString()} كجم (متوسط ${Math.round(avg)} كجم)`;
     }
 
-    // ================= DATA SUBMISSION & OFFLINE SYNC =================
     async function sendPayload(payload) {
       payload.user = currentUser.name;
       payload.timestamp = new Date().toLocaleString("ar-EG");
@@ -865,7 +797,7 @@
           body: JSON.stringify(payload)
         });
         showToast("✔ تم التسجيل في قاعدة البيانات بنجاح");
-        setTimeout(fetchDataFromServer, 1200);
+        setTimeout(fetchDataFromServer, 1300);
       } catch (e) {
         saveToOfflineQueue(payload);
         showToast("تم الحفظ محلياً لحين استقرار الشبكة");
@@ -873,37 +805,33 @@
     }
 
     function saveToOfflineQueue(payload) {
-      const q = JSON.parse(localStorage.getItem("og_offline_queue") || "[]");
+      const q = JSON.parse(localStorage.getItem("og_offline_queue_v2") || "[]");
       q.push(payload);
-      localStorage.setItem("og_offline_queue", JSON.stringify(q));
+      localStorage.setItem("og_offline_queue_v2", JSON.stringify(q));
       renderOfflineCount();
     }
 
     function renderOfflineCount() {
-      const q = JSON.parse(localStorage.getItem("og_offline_queue") || "[]");
+      const q = JSON.parse(localStorage.getItem("og_offline_queue_v2") || "[]");
       const box = document.getElementById("pending-sync-box");
       box.innerText = q.length > 0 ? `⏳ (${q.length}) بانتظار المزامنة` : "";
     }
 
     async function syncOfflineQueue() {
-      const q = JSON.parse(localStorage.getItem("og_offline_queue") || "[]");
+      const q = JSON.parse(localStorage.getItem("og_offline_queue_v2") || "[]");
       if (q.length === 0 || !navigator.onLine) return;
 
-      showToast("جاري مزامنة البيانات المحفوظة...");
+      showToast("جاري مزامنة البيانات...");
       for (const item of q) {
-        await fetch(API_URL, {
-          method: "POST",
-          mode: "no-cors",
-          body: JSON.stringify(item)
-        });
+        await fetch(API_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(item) });
       }
-      localStorage.removeItem("og_offline_queue");
+      localStorage.removeItem("og_offline_queue_v2");
       renderOfflineCount();
       showToast("✔ تمت مزامنة كل البيانات بنجاح");
       fetchDataFromServer();
     }
 
-    // ================= FORM HANDLERS =================
+    // ================= SUBMIT HANDLERS =================
     function submitRawIn() {
       const supplier = document.getElementById("in-supplier").value;
       const weight = parseFloat(document.getElementById("in-weight").value);
@@ -924,13 +852,15 @@
 
     function submitRawPull() {
       const supplier = document.getElementById("pull-supplier").value;
+      const pressType = document.getElementById("pull-press").value;
+      const shift = document.getElementById("pull-shift").value;
       const jumbos = parseFloat(document.getElementById("pull-jumbos").value);
       if (!jumbos) return showToast("برجاء إدخال عدد الجامبوهات المسحوبة");
 
       const estWeight = Math.round(jumbos * getSupplierAvgJumboWeight(supplier));
-      appData.rawPull.push(["LOCAL", "", supplier, jumbos, estWeight]);
+      appData.rawPull.push(["LOCAL", "", supplier, pressType, shift, jumbos, estWeight]);
 
-      sendPayload({ action: "ADD_RAW_PULL", supplier, jumbos, estWeight });
+      sendPayload({ action: "ADD_RAW_PULL", supplier, pressType, shift, jumbos, estWeight });
       document.getElementById("pull-jumbos").value = "";
       calcPullEst();
     }
@@ -938,17 +868,34 @@
     function submitFinished() {
       const supplier = document.getElementById("fin-supplier").value;
       const client = document.getElementById("fin-client").value;
+      const pressType = document.getElementById("fin-press").value;
+      const shift = document.getElementById("fin-shift").value;
       const weight = parseFloat(document.getElementById("fin-weight").value);
       const orderNo = document.getElementById("fin-order").value;
-      const notes = document.getElementById("fin-notes").value;
 
       if (!weight) return showToast("برجاء إدخال وزن الجامبو التام");
 
-      appData.finished.push(["LOCAL", "", supplier, client, orderNo, weight, 1]);
+      appData.finished.push(["LOCAL", "", supplier, client, pressType, shift, orderNo, weight]);
 
-      sendPayload({ action: "ADD_FINISHED", supplier, client, weight, orderNo, notes });
+      sendPayload({ action: "ADD_FINISHED", supplier, client, pressType, shift, weight, orderNo });
       document.getElementById("fin-weight").value = "";
-      document.getElementById("fin-notes").value = "";
+    }
+
+    function submitShipped() {
+      const client = document.getElementById("ship-client").value;
+      const pressType = document.getElementById("ship-press").value;
+      const weight = parseFloat(document.getElementById("ship-weight").value);
+      const jumbos = parseFloat(document.getElementById("ship-jumbos").value) || 1;
+      const notes = document.getElementById("ship-notes").value;
+
+      if (!weight) return showToast("برجاء إدخال الوزن المشحون");
+
+      appData.shipped.push(["LOCAL", "", client, pressType, weight, jumbos, notes]);
+
+      sendPayload({ action: "ADD_SHIPPED", client, pressType, weight, jumbos, notes });
+      document.getElementById("ship-weight").value = "";
+      document.getElementById("ship-jumbos").value = "";
+      document.getElementById("ship-notes").value = "";
     }
 
     function addNewParty() {
@@ -977,6 +924,7 @@
           appData.rawIn = json.rawIn || [];
           appData.rawPull = json.rawPull || [];
           appData.finished = json.finished || [];
+          appData.shipped = json.shipped || [];
           populateDropdowns();
           renderReports();
         }
@@ -989,69 +937,162 @@
       if (currentUser && currentUser.role === "operator") return;
 
       let totRawIn = 0, totPull = 0, totFin = 0;
-      const stats = {};
+      const supStats = {};
+      const clientStock = {};
+      const pressStats = {
+        "مكبس تركي": { pull: 0, fin: 0 },
+        "مكبس هندي": { pull: 0, fin: 0 }
+      };
+      const shiftStats = {
+        "الوردية الأولى (8 ص - 4 م)": { pull: 0, fin: 0 },
+        "الوردية الثانية (4 م - 10 م)": { pull: 0, fin: 0 }
+      };
 
-      appData.parties.forEach(p => {
-        stats[p] = { rawIn: 0, jumbosIn: 0, pull: 0, jumbosPull: 0, finished: 0 };
-      });
-
+      // 1. Raw In
       appData.rawIn.forEach(r => {
         const sup = r[2], w = Number(r[3]) || 0, j = Number(r[4]) || 0;
-        if (!stats[sup]) stats[sup] = { rawIn: 0, jumbosIn: 0, pull: 0, jumbosPull: 0, finished: 0 };
-        stats[sup].rawIn += w;
-        stats[sup].jumbosIn += j;
+        if (!supStats[sup]) supStats[sup] = { rawIn: 0, jumbosIn: 0, pull: 0, jumbosPull: 0, fin: 0 };
+        supStats[sup].rawIn += w;
+        supStats[sup].jumbosIn += j;
         totRawIn += w;
       });
 
+      // 2. Raw Pull
       appData.rawPull.forEach(r => {
-        const sup = r[2], j = Number(r[3]) || 0, w = Number(r[4]) || 0;
-        if (!stats[sup]) stats[sup] = { rawIn: 0, jumbosIn: 0, pull: 0, jumbosPull: 0, finished: 0 };
-        stats[sup].pull += w;
-        stats[sup].jumbosPull += j;
+        const sup = r[2], press = r[3] || "مكبس تركي", shift = r[4] || "الوردية الأولى (8 ص - 4 م)";
+        const j = Number(r[5]) || 0, w = Number(r[6]) || 0;
+        if (!supStats[sup]) supStats[sup] = { rawIn: 0, jumbosIn: 0, pull: 0, jumbosPull: 0, fin: 0 };
+        supStats[sup].pull += w;
+        supStats[sup].jumbosPull += j;
         totPull += w;
+
+        if (!pressStats[press]) pressStats[press] = { pull: 0, fin: 0 };
+        pressStats[press].pull += w;
+
+        if (!shiftStats[shift]) shiftStats[shift] = { pull: 0, fin: 0 };
+        shiftStats[shift].pull += w;
       });
 
+      // 3. Finished Goods
       appData.finished.forEach(r => {
-        const sup = r[2], w = Number(r[5]) || 0;
-        if (!stats[sup]) stats[sup] = { rawIn: 0, jumbosIn: 0, pull: 0, jumbosPull: 0, finished: 0 };
-        stats[sup].finished += w;
+        const sup = r[2], client = r[3], press = r[4] || "مكبس تركي", shift = r[5] || "الوردية الأولى (8 ص - 4 م)";
+        const w = Number(r[7]) || 0;
+        if (!supStats[sup]) supStats[sup] = { rawIn: 0, jumbosIn: 0, pull: 0, jumbosPull: 0, fin: 0 };
+        supStats[sup].fin += w;
         totFin += w;
+
+        if (!pressStats[press]) pressStats[press] = { pull: 0, fin: 0 };
+        pressStats[press].fin += w;
+
+        if (!shiftStats[shift]) shiftStats[shift] = { pull: 0, fin: 0 };
+        shiftStats[shift].fin += w;
+
+        if (!clientStock[client]) clientStock[client] = { made: 0, shipped: 0, turkMade: 0, indMade: 0, turkShip: 0, indShip: 0 };
+        clientStock[client].made += w;
+        if (press === "مكبس تركي") clientStock[client].turkMade += w;
+        else clientStock[client].indMade += w;
       });
 
+      // 4. Shipped Goods
+      appData.shipped.forEach(r => {
+        const client = r[2], press = r[3] || "مكبس تركي", w = Number(r[4]) || 0;
+        if (!clientStock[client]) clientStock[client] = { made: 0, shipped: 0, turkMade: 0, indMade: 0, turkShip: 0, indShip: 0 };
+        clientStock[client].shipped += w;
+        if (press === "مكبس تركي") clientStock[client].turkShip += w;
+        else clientStock[client].indShip += w;
+      });
+
+      // Update Top KPIs
       const totWaste = Math.max(0, totPull - totFin);
       const wastePct = totPull > 0 ? ((totWaste / totPull) * 100).toFixed(1) : 0;
-
       document.getElementById("kpi-raw-in").innerText = (totRawIn / 1000).toFixed(2);
       document.getElementById("kpi-raw-pull").innerText = (totPull / 1000).toFixed(2);
       document.getElementById("kpi-finished").innerText = (totFin / 1000).toFixed(2);
       document.getElementById("kpi-waste").innerText = (totWaste / 1000).toFixed(2);
       document.getElementById("kpi-waste-pct").innerText = `طن (${wastePct}%)`;
 
+      // Render Finished Stock Table
+      const finBody = document.getElementById("finished-stock-tbody");
+      let finHtml = "";
+      Object.keys(clientStock).forEach(c => {
+        const st = clientStock[c];
+        const ready = Math.max(0, st.made - st.shipped);
+        const readyTurk = Math.max(0, st.turkMade - st.turkShip);
+        const readyInd = Math.max(0, st.indMade - st.indShip);
+        finHtml += `
+          <tr>
+            <td><strong>${c}</strong></td>
+            <td>${(st.made/1000).toFixed(2)} طن</td>
+            <td>${(st.shipped/1000).toFixed(2)} طن</td>
+            <td><span class="badge-pill badge-blue">${(ready/1000).toFixed(2)} طن</span></td>
+            <td style="font-size:10px; color:var(--text-muted)">تركي: ${(readyTurk/1000).toFixed(1)} | هندي: ${(readyInd/1000).toFixed(1)}</td>
+          </tr>
+        `;
+      });
+      finBody.innerHTML = finHtml || `<tr><td colspan="5" style="text-align:center; color:var(--text-muted)">لا يوجد إنتاج تام مسجل بعد</td></tr>`;
+
+      // Render Press Comparison Table
+      const pressBody = document.getElementById("press-comp-tbody");
+      let pressHtml = "";
+      Object.keys(pressStats).forEach(p => {
+        const ps = pressStats[p];
+        const w = Math.max(0, ps.pull - ps.fin);
+        const pct = ps.pull > 0 ? ((w / ps.pull) * 100).toFixed(1) : 0;
+        const cls = parseFloat(pct) > 5 ? "badge-high" : "badge-ok";
+        pressHtml += `
+          <tr>
+            <td><strong>${p}</strong></td>
+            <td>${(ps.pull/1000).toFixed(2)} طن</td>
+            <td>${(ps.fin/1000).toFixed(2)} طن</td>
+            <td>${(w/1000).toFixed(2)} طن</td>
+            <td><span class="badge-pill ${cls}">${pct}%</span></td>
+          </tr>
+        `;
+      });
+      pressBody.innerHTML = pressHtml;
+
+      // Render Shift Comparison Table
+      const shiftBody = document.getElementById("shift-comp-tbody");
+      let shiftHtml = "";
+      Object.keys(shiftStats).forEach(sh => {
+        const ss = shiftStats[sh];
+        const w = Math.max(0, ss.pull - ss.fin);
+        const pct = ss.pull > 0 ? ((w / ss.pull) * 100).toFixed(1) : 0;
+        const cls = parseFloat(pct) > 5 ? "badge-high" : "badge-ok";
+        shiftHtml += `
+          <tr>
+            <td><strong>${sh}</strong></td>
+            <td>${(ss.pull/1000).toFixed(2)} طن</td>
+            <td>${(ss.fin/1000).toFixed(2)} طن</td>
+            <td><span class="badge-pill ${cls}">${pct}%</span></td>
+          </tr>
+        `;
+      });
+      shiftBody.innerHTML = shiftHtml;
+
+      // Render Suppliers Cards
       const listEl = document.getElementById("suppliers-report-list");
-      let html = "";
-
-      Object.keys(stats).forEach(sup => {
-        const s = stats[sup];
-        if (s.rawIn === 0 && s.pull === 0 && s.finished === 0) return;
-
+      let supHtml = "";
+      Object.keys(supStats).forEach(sup => {
+        const s = supStats[sup];
+        if (s.rawIn === 0 && s.pull === 0 && s.fin === 0) return;
         const remRaw = Math.max(0, s.rawIn - s.pull);
         const remJumbos = Math.max(0, s.jumbosIn - s.jumbosPull);
-        const supWaste = Math.max(0, s.pull - s.finished);
+        const supWaste = Math.max(0, s.pull - s.fin);
         const supWastePct = s.pull > 0 ? ((supWaste / s.pull) * 100).toFixed(1) : 0;
         const isHigh = parseFloat(supWastePct) > 5.0;
-        const yieldPct = s.pull > 0 ? Math.min(100, Math.round((s.finished / s.pull) * 100)) : 0;
 
-        html += `
+        supHtml += `
           <div class="supplier-report-card">
             <div class="sr-header">
               <div class="sr-name">${sup}</div>
-              <div class="waste-badge ${isHigh ? 'waste-high' : 'waste-ok'}">
-                نسبة الهالك: ${supWastePct}% (${(supWaste/1000).toFixed(2)} طن)
+              <div class="badge-pill ${isHigh ? 'badge-high' : 'badge-ok'}">
+                هالك: ${supWastePct}% (${(supWaste/1000).toFixed(2)} طن)
               </div>
             </div>
             <div class="sr-stats">
               <div class="sr-stat-box">
-                <span>رصيد الخام المتبقي بالمخزن</span>
+                <span>رصيد الخام المتبقي</span>
                 <strong>${(remRaw/1000).toFixed(2)} طن (${remJumbos} جامبو)</strong>
               </div>
               <div class="sr-stat-box">
@@ -1059,22 +1100,18 @@
                 <strong>${(s.rawIn/1000).toFixed(2)} طن</strong>
               </div>
               <div class="sr-stat-box">
-                <span>المسحوب للتشغيل (مكابس)</span>
+                <span>المسحوب للمكابس</span>
                 <strong>${(s.pull/1000).toFixed(2)} طن</strong>
               </div>
               <div class="sr-stat-box">
-                <span>الإنتاج التام المعبأ</span>
-                <strong style="color:var(--og-blue)">${(s.finished/1000).toFixed(2)} طن</strong>
+                <span>الإنتاج التام المستخلص</span>
+                <strong style="color:var(--og-blue)">${(s.fin/1000).toFixed(2)} طن</strong>
               </div>
-            </div>
-            <div class="progress-bar-bg" title="نسبة استخلاص المنتج التام">
-              <div class="progress-bar-fill" style="width:${yieldPct}%"></div>
             </div>
           </div>
         `;
       });
-
-      listEl.innerHTML = html || `<p style="text-align:center; color:var(--text-muted); padding:20px;">لا توجد حركات مسجلة حتى الآن</p>`;
+      listEl.innerHTML = supHtml || `<p style="text-align:center; color:var(--text-muted); padding:16px;">لا توجد حركات خام مسجلة بعد</p>`;
     }
 
     function showToast(msg) {
