@@ -717,7 +717,7 @@
     // ========================================================
     // 1. ضع رابط الـ Google Apps Script هنا
     // ========================================================
-    const API_URL =https://script.google.com/macros/s/AKfycbw_gplN7GDVjc8aN5nHHhHfI5HYNLtqqyv4wj0rrp5iLD1_AnKlLfZr3Me_0IX3ZbhS/exec;
+    const API_URL ="https://script.google.com/macros/s/AKfycbw_gplN7GDVjc8aN5nHHhHfI5HYNLtqqyv4wj0rrp5iLD1_AnKlLfZr3Me_0IX3ZbhS/exec";
 
     // ========================================================
     // 2. المستخدمين والصلاحيات (3 مستخدمين)
@@ -850,7 +850,7 @@
       payload.user = currentUser.name;
       payload.timestamp = new Date().toLocaleString("ar-EG");
 
-      if (!navigator.onLine || API_URL === https://script.google.com/macros/s/AKfycbw_gplN7GDVjc8aN5nHHhHfI5HYNLtqqyv4wj0rrp5iLD1_AnKlLfZr3Me_0IX3ZbhS/exec) {
+      if (!navigator.onLine || API_URL === "https://script.google.com/macros/s/AKfycbw_gplN7GDVjc8aN5nHHhHfI5HYNLtqqyv4wj0rrp5iLD1_AnKlLfZr3Me_0IX3ZbhS/exec") {
         saveToOfflineQueue(payload);
         showToast("تم الحفظ محلياً (سيتم الرفع تلقائياً عند توفر الإنترنت)");
         return;
@@ -966,7 +966,7 @@
 
     // ================= FETCH & REPORTS =================
     async function fetchDataFromServer() {
-      if (!navigator.onLine || API_URL === https://script.google.com/macros/s/AKfycbw_gplN7GDVjc8aN5nHHhHfI5HYNLtqqyv4wj0rrp5iLD1_AnKlLfZr3Me_0IX3ZbhS/exec) {
+      if (!navigator.onLine || API_URL === "https://script.google.com/macros/s/AKfycbw_gplN7GDVjc8aN5nHHhHfI5HYNLtqqyv4wj0rrp5iLD1_AnKlLfZr3Me_0IX3ZbhS/exec") {
         renderReports();
         return;
       }
